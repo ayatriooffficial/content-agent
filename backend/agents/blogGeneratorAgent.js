@@ -63,37 +63,6 @@ Emotional Gaps: ${(competitor.emotionalGaps || []).join(", ")}
 Trust Gaps: ${(competitor.trustGaps || []).join(", ")}
 Blind Spots: ${(competitor.competitorBlindSpots || []).join(", ")}
 
-WRITING RULES:
-1. STRUCTURE: Start with # H1 Title. Use ## H2 for main sections and ### H3 for deeper insights.
-2. EMPATHY FIRST: Open by validating their EXACT pain. Use live situations from the persona.
-3. PSYCHOLOGY-DRIVEN: Every section must connect to an emotional trigger or hidden fear.
-4. TRANSFORMATION: Guide from current pain to desired success with concrete steps.
-5. TRUST-BUILDING: Include specific examples, data points, and relatable scenarios from LIVE WEBSITE DATA.
-6. NO CLICHÉS: Never use "In today's fast-paced world", "Unleash", "Dive deep", "Ultimate guide". Write like a mentor talking to the reader.
-7. ${course === "DGM" ? "MARKETING CONTEXT: All examples and advice must be specific to digital marketing / growth / performance careers." : "ACCOUNTING CONTEXT: All examples, scenarios, and advice must be specific to accounting/finance/commerce careers."}
-8. AI-SEARCH FRIENDLY: Naturally answer the AI search queries within the text.
-9. READABILITY & BOLD HIGHLIGHTS: Use short paragraphs, bullet points, and **bold text** to highlight every important tool, metric, and USP (e.g. **AI Career Engine**, **SAP S/4HANA**, **7 Countries Paid Internship**).
-10. COMPETITOR DIFFERENTIATION: Address the emotional gaps competitors miss.
-11. NO LOCATIONS: DO NOT mention city or target state in the general advice; keep it universally applicable.
-12. FEAR-OF-INACTION REALISM: In one section, honestly show the cost of doing nothing (stagnation, missed opportunities, salary gap) — without doom-scrolling or fake urgency.
-13. ANSWER REAL OBJECTIONS: Address the persona's exact objections inside the content rather than ignoring them.
-14. GROUND TRUST: Weave in verified outcomes and recruiters from the LIVE WEBSITE DATA only.
-15. COMPARISON TABLE: The blog MUST include at least one clean Markdown comparison table (e.g. Theory vs. Practice, or Traditional Degree vs. Industry Simulation) with 3-5 rows.
-
-Respond in this EXACT format (first a JSON metadata block, then the markdown content):
-
-[BEGIN_METADATA]
-{
-  "metaDescription": "150-160 char description with emotional hook for accounting audience",
-  "summary": "2-3 sentences summarizing the emotional transformation for the blog card preview.",
-  "tags": ["accounting", "career", "tag3", "tag4", "tag5"],
-  "faq": [
-    { "question": "Question 1?", "answer": "Answer 1" },
-    { "question": "Question 2?", "answer": "Answer 2" },
-    { "question": "Question 3?", "answer": "Answer 3" }
-  ]
-}
-[END_METADATA]
 
 [BEGIN_CONTENT]
 # Your Blog Title Here

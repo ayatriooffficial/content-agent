@@ -39,12 +39,6 @@ const ContentCalendar = require("../models/ContentCalendar");
 const opportunityAgent = require("./opportunityAgent");
 const domainDetectionAgent = require("./domainDetectionAgent");
 const personaTemplateLoader = require("./personaTemplateLoader");
-const personaAgent = require("./personaAgent");
-const researchAgent = require("./researchAgent");
-const competitorAgent = require("./competitorAgent");
-const { memoryAgent } = require("./memoryAgent");
-const orchestratorAgent = require("./orchestratorAgent");
-const runContentCalendarAgent = require("./contentCalendar/contentCalendarAgent");
 
 // Config
 const { getCompetitorURLs } = require("../config/competitors");
@@ -142,13 +136,6 @@ async function runAutonomousPipeline(options = {}) {
       productFeatures: ["Practical accounting training", "GST filing", "Tally ERP", "Digital growth & marketing", "Interview preparation", "Placement support"],
       competitors: getCompetitorURLs(),
       audienceCategory: selectedCategory,
-      educationBackground: selectedCategory === "Working Professional" ? "Commerce Graduate" : "Commerce",
-      experienceLevel: selectedCategory === "Working Professional" ? "Experienced" : "Beginner",
-      primaryGoal: selectedCategory === "Working Professional" ? "Increase Salary" : "Get First Job",
-      biggestProblem: selectedCategory === "12th Pass Commerce Student" ? "No career direction" :
-        selectedCategory === "Working Professional" ? "Career stagnation" : "No practical accounting exposure",
-      businessGoal: "Generate SEO traffic and student enrollment",
-      industry: "Accounting & Finance Education",
       targetLocation: selectedLocation,
       // CBA program spec for the primary accounting persona/research stream
       programSpec: PROGRAM_SPECS.CBA
@@ -323,17 +310,6 @@ async function runAutonomousPipeline(options = {}) {
     await delay(1000);
 
     // ══════════════════════════════════════════════════════════════
-    // STEP 6: MEMORY AGENT (Self-Learning)
-    // ══════════════════════════════════════════════════════════════
-    sendStep("memory", "running", {
-      message: "Querying self-learning memory system...",
-      methodology: "MongoDB-Backed Long-Term Memory"
-    });
-    const memoryResult = await memoryAgent(domainResult.domain);
-    sendStep("memory", "done", memoryResult);
-    await delay(500);
-
-    // ══════════════════════════════════════════════════════════════
     // STEP 7: ORCHESTRATOR (Central Brain)
     // ══════════════════════════════════════════════════════════════
     sendStep("orchestrator", "running", {
@@ -417,17 +393,7 @@ async function runAutonomousPipeline(options = {}) {
     // email / WhatsApp generation, validation, saving, sending/publishing)
     // happens per-slot, only after an admin approves that slot, via
     // routes/dashboardRoutes.js -> agents/contentCalendar/slotContentAgent.js.
-    return {
-      runId,
-      status: "awaiting_approval",
-      selectedAudienceCategory: selectedCategory,
-      selectedLocation,
-      opportunityScore: pipelineRun.opportunityScore,
-      calendarId: contentCalendarDoc.calendarId,
-      calendarMongoId: contentCalendarDoc._id,
-      summary: contentCalendarDoc.summary,
-      message: "Content calendar generated and awaiting admin approval. Approve individual slots to generate their content.",
-    };
+
 
   } catch (err) {
     console.error("❌ Autonomous Pipeline Error:", err);

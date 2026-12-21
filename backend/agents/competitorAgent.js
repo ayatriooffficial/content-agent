@@ -44,31 +44,7 @@ Pain Points: ${(personaProfile.painPoints || []).join("; ")}
 Search Intent: ${researchData.searchIntentAnalysis || (researchData.emotionalSearchPatterns || []).join(", ")}
 Trust Signals Needed: ${(researchData.trustSignals || []).join(", ")}
 SEO Gaps Found: ${(researchData.seoGaps || []).join(", ")}
-
-Perform analysis using these PROFESSIONAL METHODOLOGIES:
-1. SWOT Analysis
-2. Emotional Gap Analysis
-3. Trust Gap Analysis
-4. SEO Gap Analysis
-5. Messaging Weaknesses (where their copy fails psychologically)
-
-Output EXACTLY this JSON structure (no extra text):
-{
-  "swot": {
-    "strengths": ["strength 1", "strength 2"],
-    "weaknesses": ["weakness 1", "weakness 2"],
-    "opportunities": ["opportunity 1", "opportunity 2"],
-    "threats": ["threat 1", "threat 2"]
-  },
-  "emotionalGaps": ["gap 1", "gap 2", "gap 3", "gap 4", "gap 5", "gap 6"],
-  "trustGaps": ["gap 1", "gap 2", "gap 3", "gap 4", "gap 5", "gap 6"],
-  "seoGaps": ["gap 1", "gap 2", "gap 3", "gap 4", "gap 5", "gap 6"],
-  "positioningAnalysis": "4-5 sentences on how competitors position themselves and the gap",
-  "messagingWeaknesses": ["weakness 1", "weakness 2", "weakness 3", "weakness 4", "weakness 5", "weakness 6"],
-  "competitorBlindSpots": ["blind spot 1", "blind spot 2", "blind spot 3", "blind spot 4", "blind spot 5", "blind spot 6"],
-  "differentiationStrategy": "4-5 sentences on exactly how to beat them with specific tactics",
-  "contentOpportunities": ["opportunity 1", "opportunity 2", "opportunity 3", "opportunity 4", "opportunity 5", "opportunity 6"]
-}`;
+ity 3", "opportunity 4", "opportunity 5", "opportunity 6"]
 
   let resultJSON = null;
   
@@ -96,35 +72,6 @@ Output EXACTLY this JSON structure (no extra text):
       }
     }
   }
-
-  return {
-    swot: {
-      strengths: Array.isArray(resultJSON.swot?.strengths) ? resultJSON.swot.strengths : [],
-      weaknesses: Array.isArray(resultJSON.swot?.weaknesses) ? resultJSON.swot.weaknesses : [],
-      opportunities: Array.isArray(resultJSON.swot?.opportunities) ? resultJSON.swot.opportunities : [],
-      threats: Array.isArray(resultJSON.swot?.threats) ? resultJSON.swot.threats : []
-    },
-    emotionalGaps: Array.isArray(resultJSON.emotionalGaps) ? resultJSON.emotionalGaps : [],
-    trustGaps: Array.isArray(resultJSON.trustGaps) ? resultJSON.trustGaps : [],
-    seoGaps: Array.isArray(resultJSON.seoGaps) ? resultJSON.seoGaps : [],
-    positioningAnalysis: resultJSON.positioningAnalysis || "",
-    messagingWeaknesses: Array.isArray(resultJSON.messagingWeaknesses) ? resultJSON.messagingWeaknesses : [],
-    competitorBlindSpots: Array.isArray(resultJSON.competitorBlindSpots) ? resultJSON.competitorBlindSpots : [],
-    strategyNotes: resultJSON.differentiationStrategy || "",
-    contentOpportunities: Array.isArray(resultJSON.contentOpportunities) ? resultJSON.contentOpportunities : [],
-    analyzedWebsites: PRIMARY_COMPETITORS.map(c => `${c.name} (${c.url})`),
-    methodology: {
-      principlesUsed: ["SWOT Analysis", "Emotional Gap Analysis", "Trust Gap Analysis", "SEO Gap Analysis", "Positioning Analysis", "Messaging Weakness Analysis"],
-      models: {
-        primary: "Groq (Llama 3.3 70B)",
-        fallback: "Groq (Llama 3.3 70B)"
-      },
-      competitorsAnalyzed: PRIMARY_COMPETITORS.map(c => c.name),
-      approach: "7-framework professional competitive intelligence powered by Groq (JSON Enforced).",
-      reasoning: `Analyzed ${PRIMARY_COMPETITORS.length} hardcoded competitors. Used analytical reasoning to find messaging weaknesses and emotional gaps they miss.`
-    }
-  };
-}
 
 function buildFallbackCompetitorAnalysis(personaProfile) {
   return {

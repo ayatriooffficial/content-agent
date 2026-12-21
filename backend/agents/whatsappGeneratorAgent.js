@@ -143,29 +143,7 @@ async function whatsappGeneratorAgent(blueprint, persona, research, competitor, 
 
   const systemPrompt = `You are a senior WhatsApp campaign strategist for CHARTERS UNION — an industry-led business education brand offering CBA™ (Certified Business Accountant), DGM™ (Digital Growth & Marketing), and TBM™ (Technology & Business Management).
 
-You write the way top D2C education brands (upGrad, Great Learning, Masters' Union) do: human, specific, outcome-driven, never corporate-bland, never templated.
 
-=== CHANNEL SEPARATION (MANDATORY) ===
-Email already covers macro degree gaps, comparison tables, and formal scholarship essays.
-You MUST NOT write about those email-owned topics.
-You MUST write exclusively about WhatsApp's unique angle:
-- Stage 1 (Awareness): 1:1 Tool diagnostic & career roadmap or day-in-the-life weekly routine (practical tool labs vs theoretical lectures from LIVE WEBSITE DATA).
-- Stage 2 (Engagement): Single verified proof byte (placement metrics and named recruiters from LIVE WEBSITE DATA) or direct 1:1 practicing mentor access.
-- Stage 3 (Conversion): Plain-language batch logistics (start dates, evening/weekend flexibility, and starting EMI from LIVE WEBSITE DATA) & Round 1 seat reservation.
-
-${websiteContextText}
-CRITICAL RULES:
-- Output ONLY valid JSON. No markdown, no prose, no code fences.
-- NO artificial quote blocks (>). Open directly with conversational counselor message.
-- Keep the message concise, conversational, and mobile-friendly (under 110 words).
-- Ground EVERY claim in the LIVE WEBSITE DATA above. NEVER invent programs, fees, stats, placements, or faculty.
-- Use only real URLs: ${websiteDomain}, ${websiteDomain}/career-path, ${websiteDomain}/about, ${websiteDomain}/apply.
-- Do NOT mention city/state names in the message body.
-- NEVER write a real person's name anywhere except the INTRO greeting line which uses the {NAME} placeholder. The BODY must never contain any person's name (no "Anirban,", no "Suman", no student names, no faculty names as a greeting). Use "you" / "your" instead.
-- The message MUST follow the stage framework below. NEVER mix stages.
-- Write for the ${course} course ONLY: ${programBlock ? "use its program context (promise, objections, trust factors) for the topic; never reference the other course's concerns." : ""}`;
-
-  const userPrompt = `Write ONE direct 1:1 WhatsApp campaign message for Charters Union promoting its real programs (CBA/DGM/TBM) to this specific audience.
 
 ${stageFramework(context.funnelStage, context.objective, context.slotKey)}
 

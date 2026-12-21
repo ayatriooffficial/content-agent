@@ -102,31 +102,6 @@ CRITICAL RULES:
 ${qualitativeResearch.substring(0, 3000)}
 ${liveEvidenceText ? `\n=== LIVE VOICE EVIDENCE (real user phrasing — quote it directly where useful) ===\n${liveEvidenceText}` : ""}
 
-Output EXACTLY this JSON structure (no extra text):
-{
-  "searchIntentAnalysis": "A 2-3 sentence summary of the overarching emotional search intent",
-  "emotionalSearchPatterns": ["fear of...","desire for...", "urgency regarding..."],
-  "careerAnxietyPatterns": ["anxiety 1", "anxiety 2", "anxiety 3"],
-  "locationSearchPatterns": ["local pattern 1", "local pattern 2"],
-  "platformTrustMap": ["Google", "LinkedIn", "Reddit"],
-  "trendingTopics": ["trend 1", "trend 2", "trend 3", "trend 4"],
-  "contentPreference": ["Case studies", "Salary insights", "Video tutorials"],
-  "transformationPsychology": "A 2-3 sentence summary of the emotional transformation they seek",
-  "keywords": ["seo keyword 1", "seo keyword 2", "seo keyword 3", "seo keyword 4"],
-  "aiSearchQueries": ["ChatGPT query 1", "ChatGPT query 2", "ChatGPT query 3"],
-  "seoGaps": ["competitor gap 1", "competitor gap 2", "competitor gap 3"],
-  "searchIntentClusters": ["cluster 1", "cluster 2", "cluster 3"],
-  "trustSignals": ["trust signal 1", "trust signal 2", "trust signal 3"],
-  "competitiveContentGaps": ["content gap 1", "content gap 2"],
-  "behavioralPatterns": ["behavior 1", "behavior 2"],
-  "exactSearchIntents": ["exact long-tail search phrase 1", "exact long-tail search phrase 2", "exact long-tail search phrase 3"],
-  "quoraStyleQuestions": ["question 1", "question 2", "question 3"],
-  "redditVoicePhrases": ["exact phrase someone would post on Reddit, e.g., 'Applied to 40 jobs and got zero callbacks'"],
-  "jobPortalQueries": ["job portal search phrase 1", "job portal search phrase 2"],
-  "platformWeeklyHabits": "2-3 sentences on where they spend time (reels, YouTube, WhatsApp groups, LinkedIn lurking) and what content earns their trust",
-  "contentOpportunityScore": 85
-}`;
-
   let resultJSON = null;
 
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -177,46 +152,4 @@ Output EXACTLY this JSON structure (no extra text):
     }
   }
 
-  // Construct final JS object matching original expected structure
-  return {
-    searchIntentAnalysis: resultJSON.searchIntentAnalysis || "",
-    emotionalSearchPatterns: Array.isArray(resultJSON.emotionalSearchPatterns) ? resultJSON.emotionalSearchPatterns : [],
-    careerAnxietyPatterns: Array.isArray(resultJSON.careerAnxietyPatterns) ? resultJSON.careerAnxietyPatterns : [],
-    locationSearchPatterns: Array.isArray(resultJSON.locationSearchPatterns) ? resultJSON.locationSearchPatterns : [],
-    platformTrustMap: Array.isArray(resultJSON.platformTrustMap) ? resultJSON.platformTrustMap : [],
-    trendInsights: Array.isArray(resultJSON.trendingTopics) ? resultJSON.trendingTopics : [],
-    contentPreference: Array.isArray(resultJSON.contentPreference) ? resultJSON.contentPreference : [],
-    transformationPsychology: resultJSON.transformationPsychology || "",
-    keywords: Array.isArray(resultJSON.keywords) ? resultJSON.keywords : [],
-    aiSearchQueries: Array.isArray(resultJSON.aiSearchQueries) ? resultJSON.aiSearchQueries : [],
-    seoGaps: Array.isArray(resultJSON.seoGaps) ? resultJSON.seoGaps : [],
-    searchIntentClusters: Array.isArray(resultJSON.searchIntentClusters) ? resultJSON.searchIntentClusters : [],
-    trustSignals: Array.isArray(resultJSON.trustSignals) ? resultJSON.trustSignals : [],
-    contentOpportunityScore: parseInt(resultJSON.contentOpportunityScore) || 75,
-    competitiveContentGaps: Array.isArray(resultJSON.competitiveContentGaps) ? resultJSON.competitiveContentGaps : [],
-    behavioralPatterns: Array.isArray(resultJSON.behavioralPatterns) ? resultJSON.behavioralPatterns : [],
-    // Buyer-journey aligned additions
-    exactSearchIntents: Array.isArray(resultJSON.exactSearchIntents) ? resultJSON.exactSearchIntents : [],
-    quoraStyleQuestions: Array.isArray(resultJSON.quoraStyleQuestions) ? resultJSON.quoraStyleQuestions : [],
-    redditVoicePhrases: Array.isArray(resultJSON.redditVoicePhrases) ? resultJSON.redditVoicePhrases : [],
-    jobPortalQueries: Array.isArray(resultJSON.jobPortalQueries) ? resultJSON.jobPortalQueries : [],
-    platformWeeklyHabits: resultJSON.platformWeeklyHabits || "",
-    contextualQueries: Array.isArray(resultJSON.aiSearchQueries) ? resultJSON.aiSearchQueries : [],
-    trendingTopics: Array.isArray(resultJSON.trendingTopics) ? resultJSON.trendingTopics : [],
-    liveSearchEvidence: liveEvidenceText ? "collected" : "unavailable",
-    dataSources: ["Google Search", "Reddit", "YouTube", "LinkedIn", "Quora", "Job Portals", "Instagram", "WhatsApp/Telegram Groups"],
-    methodology: {
-      principlesUsed: ["Live Search Evidence", "Search Intent Mapping", "Emotional Pattern Analysis", "Trend Detection", "Context Aggregation", "SEO Opportunity Analysis", "Source Reliability Filtering", "Location-based Search Analysis", "Career Anxiety Analysis", "Platform Behavior Analysis"],
-      dataSources: ["Google Search", "Reddit", "YouTube", "LinkedIn", "Quora", "Job Portals", "Instagram", "WhatsApp/Telegram Groups"],
-      models: {
-        phase0: "Live web search (DuckDuckGo + Reddit)",
-        primary: "Gemini (JSON extraction)",
-        fallback: "Groq (JSON extraction)"
-      },
-      approach: "Live-search grounded research intelligence (Groq qualitative + Gemini JSON extraction).",
-      reasoning: "Research powered by real search evidence where available, focused on deep persona pain points, localized anxieties, and platform behavior. Analysis exploits gaps competitors miss by addressing the emotional core of career searches."
-    }
-  };
-}
-
-module.exports = researchAgent;
+  
